@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de 60s — Por Que Seus Vídeos Travam em 200 Views no TikTok Shop?</title>
+  <style>
+    :root { --bg:#070b12; --card:#101826; --hover:#182336; --bd:#203048; --txt:#f1f5f9; --mut:#94a3b8; --acc:#10b981; --acc2:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:radial-gradient(circle at top,#0f2920 0%,var(--bg) 55%); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px 48px; line-height:1.55; }
+    .wrap { width:100%; max-width:680px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:13px; color:var(--mut); }
+    .badge { background:rgba(16,185,129,.14); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); padding:4px 10px; border-radius:999px; font-weight:700; font-size:12px; }
+    .track { width:100%; height:7px; background:#1a2434; border-radius:999px; overflow:hidden; margin-bottom:22px; }
+    .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .35s ease; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:26px 22px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+    h1 { font-size:25px; line-height:1.25; margin-bottom:12px; }
+    h2 { font-size:20px; line-height:1.3; margin-bottom:12px; }
+    p.lead { color:var(--mut); font-size:15px; margin-bottom:18px; }
+    .hero-img { width:100%; border-radius:12px; margin-bottom:18px; border:1px solid var(--bd); display:block; }
+    .opts { display:grid; gap:11px; margin-top:14px; }
+    .opt { width:100%; text-align:left; background:#141f30; border:1px solid var(--bd); color:var(--txt); padding:14px 16px; border-radius:12px; font-size:15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .opt:hover { background:var(--hover); border-color:var(--acc); }
+    .btn { display:inline-block; width:100%; text-align:center; background:linear-gradient(135deg,var(--acc),#059669); color:#03150e; font-weight:800; font-size:16px; padding:16px 20px; border-radius:12px; border:none; cursor:pointer; text-decoration:none; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+    @media (max-width:560px) { .grid3 { grid-template-columns:1fr; } }
+    .m { background:#0c131f; border:1px solid var(--bd); border-radius:12px; padding:14px; text-align:center; }
+    .m .v { font-size:22px; font-weight:900; color:#34d399; }
+    .m .v.red { color:#f87171; }
+    .m .v.warn { color:#fbbf24; }
+    .m .l { font-size:12px; color:var(--mut); margin-top:4px; }
+    .box { background:rgba(16,185,129,.08); border:1px solid rgba(16,185,129,.3); border-radius:12px; padding:16px; margin:16px 0 20px; font-size:14px; }
+    .box ul { margin:10px 0 0 18px; color:#d1fae5; }
+    .box li { margin-bottom:6px; }
+    .hidden { display:none; }
+    .disc { margin-top:16px; font-size:12px; color:var(--mut); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><span class="badge">Diagnóstico TikTok Shop &amp; Faceless • 60s</span><span id="stepLbl">Início</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+
+    <div class="card" id="sIntro">
+      <img class="hero-img" src="criativos/antes-depois-faceless.jpg" alt="Antes: vídeos travados em 200 views vs. Depois: máquina faceless organizada" />
+      <h1>Quer vender no TikTok Shop sem mostrar o rosto — mas seus vídeos travam nas 200 visualizações?</h1>
+      <p class="lead">Responda 4 perguntas rápidas e descubra o <strong>erro exato que trava o algoritmo na sua conta</strong>, qual formato faceless converte hoje no Brasil e o plano de 14 dias sem precisar aparecer nem gastar R$ 497 em curso genérico.</p>
+      <button class="btn" onclick="startQ()">Descobrir Meu Gargalo Agora →</button>
+      <p class="disc">100% gratuito · Baseado nas regras reais do TikTok Shop Brasil (sem promessa de dinheiro fácil).</p>
+    </div>
+
+    <div class="card hidden" id="sQ">
+      <h2 id="qTitle"></h2>
+      <p class="lead" id="qSub"></p>
+      <div class="opts" id="qOpts"></div>
+    </div>
+
+    <div class="card hidden" id="sRes">
+      <span class="badge" id="rBadge">Diagnóstico concluído</span>
+      <h1 id="rTitle" style="margin-top:12px;"></h1>
+      <p class="lead" id="rLead"></p>
+      <div class="grid3">
+        <div class="m"><div class="v red" id="rBloq">Alto</div><div class="l">Risco de "200 Views"</div></div>
+        <div class="m"><div class="v warn" id="rModelo">Faceless 30s</div><div class="l">Formato Ideal</div></div>
+        <div class="m"><div class="v" id="rMeta">14 dias</div><div class="l">Roteiro de Execução</div></div>
+      </div>
+      <div class="box">
+        <strong>O que destrava sua operação nos próximos 14 dias:</strong>
+        <ul id="rBullets"></ul>
+      </div>
+      <a id="ctaBtn" class="btn" href="oferta.html">Ver Minha Máquina Faceless + App 6 Abas (R$ 67 único) →</a>
+      <p class="disc">Pagamento único · Acesso vitalício offline · Garantia incondicional de 7 dias.</p>
+    </div>
+  </div>
+
+  <script>
+    const qs = [
+      {
+        t: "1. Em que estágio você está hoje no TikTok Shop / vídeos curtos?",
+        s: "Isso define o passo 1 do seu plano de 14 dias.",
+        o: [
+          { txt: "Do zero absoluto — ainda não tenho conta estruturada nem 1.000 seguidores", pts: 22, tag: "Base Zero" },
+          { txt: "Já posto vídeos, mas quase todos travam entre 200 e 400 visualizações", pts: 28, tag: "Trava 200 Views" },
+          { txt: "Tenho visualizações, mas ninguém clica no carrinho ou compra", pts: 24, tag: "Conversão Baixa" },
+          { txt: "Quero criar operação sem aparecer (faceless) usando IA com método", pts: 20, tag: "Escala Faceless" }
+        ]
+      },
+      {
+        t: "2. Como você (ou quem você vê) cria os vídeos de produto hoje?",
+        s: "O algoritmo penaliza vídeo cru de fornecedor sem edição original.",
+        o: [
+          { txt: "Baixo vídeo pronto do fornecedor e só jogo legenda em cima", pts: 30 },
+          { txt: "Começo o vídeo já oferecendo o produto como comercial de TV", pts: 26 },
+          { txt: "Fico horas travado sem saber qual gancho usar nos primeiros 3 segundos", pts: 22 },
+          { txt: "Ainda não postei porque não quero mostrar meu rosto", pts: 18 }
+        ]
+      },
+      {
+        t: "3. Você calcula a margem/comissão real antes de escolher um produto?",
+        s: "Produtos de impulso (R$ 25 a R$ 80) com 12%–25% de comissão giram muito mais rápido.",
+        o: [
+          { txt: "Não — escolho no achismo pelo que está bonito no feed", pts: 25 },
+          { txt: "Só olho a % de comissão, sem olhar avaliação do lojista nem preço", pts: 20 },
+          { txt: "Quero uma calculadora pronta para filtrar só produtos que valem o esforço", pts: 15 }
+        ]
+      },
+      {
+        t: "4. Quanto tempo por dia você consegue dedicar à sua operação faceless?",
+        s: "Com roteiro 3-7-15-5 e IA, 45 min/dia bastam para produzir 1 a 2 vídeos nativos.",
+        o: [
+          { txt: "30 a 60 minutos por dia (em paralelo ao trabalho)", pts: 15 },
+          { txt: "1h a 2h por dia", pts: 15 },
+          { txt: "Mais de 2h por dia para acelerar resultados", pts: 15 }
+        ]
+      }
+    ];
+    let i = 0, pts = 0, tag = "Faceless 30s";
+    function startQ() { document.getElementById('sIntro').classList.add('hidden'); document.getElementById('sQ').classList.remove('hidden'); render(); }
+    function render() {
+      const q = qs[i];
+      document.getElementById('fill').style.width = Math.round(((i + 1) / (qs.length + 1)) * 100) + '%';
+      document.getElementById('stepLbl').textContent = `Pergunta ${i + 1} de ${qs.length}`;
+      document.getElementById('qTitle').textContent = q.t;
+      document.getElementById('qSub').textContent = q.s;
+      const box = document.getElementById('qOpts'); box.innerHTML = '';
+      q.o.forEach(op => {
+        const b = document.createElement('button'); b.className = 'opt';
+        b.innerHTML = `<span>${op.txt}</span><span style="color:#34d399;font-weight:800;">→</span>`;
+        b.onclick = () => { pts += op.pts; if (op.tag) tag = op.tag; i++; if (i < qs.length) render(); else showRes(); };
+        box.appendChild(b);
+      });
+    }
+    function showRes() {
+      document.getElementById('sQ').classList.add('hidden'); document.getElementById('sRes').classList.remove('hidden');
+      document.getElementById('fill').style.width = '100%'; document.getElementById('stepLbl').textContent = 'Resultado pronto';
+      const risco = pts >= 80 ? 'Crítico (85%)' : 'Elevado (68%)';
+      document.getElementById('rBadge').textContent = `Diagnóstico: ${tag}`;
+      document.getElementById('rBloq').textContent = risco;
+      document.getElementById('rModelo').textContent = '3-7-15-5';
+      document.getElementById('rTitle').textContent = 'O que trava suas vendas não é falta de seguidores — é parecer anúncio genérico nos primeiros 3 segundos.';
+      document.getElementById('rLead').textContent = 'Você precisa de engenharia de retenção (gancho nativo 0–3s + edição anti-originalidade), filtro matemático de produtos de impulso e scripts prontos de fechamento.';
+      document.getElementById('rBullets').innerHTML = [
+        'Usar a <strong>Calculadora TikTok Shop</strong> para selecionar produtos de impulso (R$ 29–R$ 79) com 12%–25% de comissão real.',
+        'Gerar roteiros prontos no formato <strong>3-7-15-5</strong> na Aba 2 do Portal App + 30 Ganchos testados de retenção.',
+        'Passar cada vídeo pelo <strong>Checklist Anti-200 Views &amp; Anti-Ban</strong> antes de publicar (sem vídeo cru de fornecedor).'
+      ].map(x => `<li>${x}</li>`).join('');
+      document.getElementById('ctaBtn').href = `oferta.html?tag=${encodeURIComponent(tag)}&risco=${encodeURIComponent(risco)}`;
+    }
+  </script>
+</body>
+</html>
